@@ -23,6 +23,7 @@ The simulation stores its current state in browser local storage. Saves are loca
 | `docs/ARCHITECTURE.md` | Technical structure and runtime notes |
 | `docs/ASSET_REGISTER.md` | Third-party asset and licence register |
 | `docs/TESTING.md` | Manual and automated test instructions |
+| `docs/DATAFACTOR_READINESS.md` | Honest assessment fit and rights checklist |
 
 ## Controls
 
