@@ -23,7 +23,7 @@ Planet Veyra currently has a real playable prototype and a clearer feature/archi
 ## Before describing or licensing it
 
 1. Confirm who authored the original source and whether any part was copied, commissioned or generated using tools with applicable terms.
-2. Confirm ownership or permission for the JPG image. It is currently unverified.
+2. The project owner confirms ownership of `825233313_1793368342293648.jpg`. Keep any original creation/source records available; this is an owner-provided confirmation, not an independent verification of copyright status or of any third-party elements within the image.
 3. Confirm that no contractor, collaborator or prior employer owns any portion.
 4. Preserve the original repository history. Do not manufacture commits, issues, reviews or production claims to make the project appear older or more mature.
 5. Keep the original `main` branch unchanged while reviewing the development PR.
