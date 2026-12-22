@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PLANET VEYRA</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Planet Veyra is an evolving world simulation. Observe autonomous citizens, wildlife, discoveries and changing ecosystems."><meta name="theme-color" content="#0d1218"><meta name="color-scheme" content="dark">
 <style>
 :root{color-scheme:dark;--bg:#0d1218;--pn:#151c25;--tx:#dfe7ee;--mu:#8a98a6;--ac:#e8b04a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:13px system-ui,sans-serif;overflow:hidden}
+html,body{height:100%;min-height:100%;margin:0;background:var(--bg);color:var(--tx);font:13px system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:fixed;left:12px;right:12px;top:env(safe-area-inset-top,0px);padding:12px 14px;background:linear-gradient(110deg,#101923ed,#182637d9);border:1px solid #ffffff20;border-radius:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none;box-shadow:0 8px 30px #0007;backdrop-filter:blur(12px)}
 #top b{letter-spacing:2px;color:var(--ac);font-size:15px}#top small{color:var(--mu);font-size:10px;letter-spacing:1px}
 #clock{margin-left:auto;color:#f4d18c;font-size:11px}
 #spd{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 68px);display:flex;gap:5px;z-index:5}
 button{background:linear-gradient(145deg,#304257,#1b2837);color:var(--tx);border:1px solid #ffffff20;border-radius:10px;padding:10px 13px;font:600 12px system-ui,sans-serif;box-shadow:0 3px 10px #0005;cursor:pointer}
-button:active{transform:translateY(1px)}button.on{background:linear-gradient(145deg,#f2c76d,#d9912d);color:#17130d;border-color:#ffe0a0}
+button:active{transform:translateY(1px)}button:focus-visible{outline:2px solid #f2c76d;outline-offset:2px}button.on{background:linear-gradient(145deg,#f2c76d,#d9912d);color:#17130d;border-color:#ffe0a0}
 #maptools{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 68px);display:flex;gap:6px;z-index:5;flex-wrap:wrap;max-width:58%}
 #maptools button{padding:10px 12px;background:#101923e8;backdrop-filter:blur(10px)}
 #sheet{position:fixed;left:10px;right:10px;bottom:10px;background:linear-gradient(145deg,#1b2735f5,#101820f5);border:1px solid #ffffff24;border-radius:18px;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 35px #0009;backdrop-filter:blur(16px);z-index:6}
@@ -20,11 +20,12 @@ button:active{transform:translateY(1px)}button.on{background:linear-gradient(145
 .b{display:inline-block;width:80px;height:7px;background:#2a3644;border-radius:4px;vertical-align:middle;margin-right:6px}.b i{display:block;height:100%;border-radius:4px}
 .r{padding:9px 2px;border-bottom:1px solid #ffffff16}.k{display:inline-block;background:#304257;border-radius:6px;padding:3px 7px;margin:2px}
 #pan button{margin:4px 3px 4px 0;min-height:38px}
-@media(min-width:800px){#sheet{left:auto;right:16px;bottom:16px;width:390px}#pan{height:38vh}#tabs{flex-wrap:wrap}#tabs button{flex:1 0 29%}}
+@media(max-width:520px){#top{left:8px;right:8px;padding:9px 10px;gap:6px}#top b{font-size:13px}#top small{font-size:9px}#spd{right:8px;top:calc(env(safe-area-inset-top,0px) + 62px);gap:4px}#spd button{min-width:38px;padding:9px 8px}#maptools{left:8px;top:calc(env(safe-area-inset-top,0px) + 62px);max-width:54%;gap:4px}#maptools button{padding:9px 8px;font-size:10px}#sheet{left:6px;right:6px;bottom:6px}#pan{height:29vh;min-height:132px;max-height:42vh}#tabs button{min-height:44px}}
+@media(min-width:800px){#sheet{left:auto;right:16px;bottom:16px;width:390px}#pan{height:38vh}#tabs{flex-wrap:wrap}#tabs button{flex:1 0 29%}}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 </style></head><body>
 <canvas id="cv"></canvas>
-<div id="top"><b>PLANET VEYRA</b><small>A WORLD THAT EVOLVES · CREATOR VIEW</small><span id="clock"></span></div>
+<div id="top" role="status" aria-live="polite"><b>PLANET VEYRA</b><small>A WORLD THAT EVOLVES · CREATOR VIEW</small><span id="clock"></span></div>
 <div id="maptools"><button data-map="fit">◎ WORLD VIEW</button><button data-map="plus">＋ ZOOM</button><button data-map="minus">－ ZOOM</button></div>
 <div id="spd"></div>
 <div id="sheet"><div id="tabs"></div><div id="pan"></div></div>
@@ -54,7 +55,7 @@ function newWorld(seed){S={seed,tick:0,rs:seed,clim:0,wx:0,wxT:0,npcs:[],animals
  ad.rel[2]={a:.25,t:.2};ev_.rel[1]={a:.25,t:.2};
  for(let i=0;i<18;i++)spawnA('deer',sx,sy,30);for(let i=0;i<2;i++)spawnA('wolf',sx,sy,0,28);
  ev('world','Adam and Eve awaken in the valley. The tick counter starts at 0; nothing has been discovered.')}
-function spawnA(k,cx,cy,rad,minD){for(let j=0;j<40;j++){const x=Math.random()*W,y=Math.random()*H;const px=rad?cx+(R()-.5)*rad*2:W*R(),py=rad?cy+(R()-.5)*rad*2:H*R();if(pass(px,py)&&(!minD||Math.hypot(px-cx,py-cy)>minD)){S.animals.push({id:S.aid++,k,x:px,y:py,st:1,hu:.7,hp:1,h:R()*6.28,ph:0});return true}}return false}
+function spawnA(k,cx,cy,rad,minD){for(let j=0;j<40;j++){const x=W*R(),y=H*R();const px=rad?cx+(R()-.5)*rad*2:x,py=rad?cy+(R()-.5)*rad*2:y;if(pass(px,py)&&(!minD||Math.hypot(px-cx,py-cy)>minD)){S.animals.push({id:S.aid++,k,x:px,y:py,st:1,hu:.7,hp:1,h:R()*6.28,ph:0});return true}}return false}
 function ev(k,m){S.log.push({t:S.tick,k,m});if(S.log.length>800)S.log.shift()}
 const seas=t=>Math.floor((t%YEAR)/YEAR*4),hour=t=>(t%DAY)/2,isNight=t=>{const h=hour(t);return h<6||h>=18};
 const temp=t=>-2+8*Math.cos(6.2832*((t%YEAR)/YEAR-.375))-(isNight(t)?4:0)+S.clim;
@@ -167,8 +168,8 @@ function tick(){const t=++S.tick,s=seas(t);
  for(let j=S.struct.length-1;j>=0;j--){const x=S.struct[j];if(x.t=='fire'&&--x.ttl<=0)S.struct.splice(j,1)}}
 /* ============ STORAGE ADAPTER (swap for Supabase / Durable Object later) ============ */
 const b64=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)},unb=(s,A)=>{const t=atob(s);for(let i=0;i<A.length;i++)A[i]=t.charCodeAt(i)};
-function save(){try{S.saved=Date.now();localStorage.setItem('veyra1',JSON.stringify({S,BR:b64(BR),WD:b64(WD),ST:b64(ST),BF:b64(BF),spd}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('veyra1'));if(!d)return false;S=d.S;genWorld();unb(d.BR,BR);unb(d.WD,WD);unb(d.ST,ST);unb(d.BF,BF);if(d.spd!==undefined)spd=d.spd;return true}catch(e){return false}}
+function save(){try{S.saved=Date.now();localStorage.setItem('veyra2',JSON.stringify({version:2,S,BR:b64(BR),WD:b64(WD),ST:b64(ST),BF:b64(BF),spd}))}catch(e){try{ev('storage','Save failed: browser storage may be full or unavailable.')}catch(_){}}}
+function load(){try{const raw=localStorage.getItem('veyra2')||localStorage.getItem('veyra1');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.S||!d.BR||!d.WD||!d.ST||!d.BF)return false;S=d.S;genWorld();unb(d.BR,BR);unb(d.WD,WD);unb(d.ST,ST);unb(d.BF,BF);if(d.spd!==undefined)spd=Math.max(0,Math.min(SP.length-1,Number(d.spd)||0));return true}catch(e){return false}}
 function catchup(){if(!SP[spd])return;const el=(Date.now()-S.saved)/1000,want=Math.floor(el*SP[spd]<6?el*6:el*Math.max(6,Math.min(SP[spd],6)));if(el<4)return;const n=Math.min(want,30000);for(let i=0;i<n;i++)tick();
  ev('offline','While you were away ('+Math.round(el)+'s), the engine simulated '+n+' ticks'+(n<want?' (capped from '+want+')':'')+'.');S.saved=Date.now()}
 /* ============ RENDERER (Canvas 2D; reads state only) ============ */
@@ -179,7 +180,7 @@ function buildTerrain(){terr=document.createElement('canvas');terr.width=W*PX;te
   else if(ty==5){r=235;gg=240;b=248}else if(ty==4){const q=de*50;r=115+q;gg=108+q;b=98+q}else if(ty==3){r=44+de*24;gg=82+de*30;b=48+de*16}else{r=88+de*34+m*10;gg=124+de*30;b=66+de*14}
   const i=(py*W*PX+px)*4;d[i]=Math.min(255,r*sh);d[i+1]=Math.min(255,gg*sh);d[i+2]=Math.min(255,b*sh);d[i+3]=255}
  g.putImageData(im,0,0);g.strokeStyle='rgba(58,110,150,.9)';g.lineWidth=PX*1.5;g.lineJoin='round';g.beginPath();RV.forEach((p,k)=>k?g.lineTo(p[0]*PX,p[1]*PX):g.moveTo(p[0]*PX,p[1]*PX));g.stroke()}
-function rs(){dpr=window.devicePixelRatio||1;cw=innerWidth;ch=innerHeight;cv.width=cw*dpr;cv.height=ch*dpr}
+function rs(){dpr=Math.min(2,window.devicePixelRatio||1);cw=Math.max(1,innerWidth);ch=Math.max(1,innerHeight);cv.width=Math.floor(cw*dpr);cv.height=Math.floor(ch*dpr);cv.style.width=cw+'px';cv.style.height=ch+'px'}
 const sx=x=>(x-cam.x)*cam.z+cw/2,sy=y=>(y-cam.y)*cam.z+ch/2;let parts=[];for(let i=0;i<120;i++)parts.push([Math.random(),Math.random(),Math.random()]);
 function draw(){const z=cam.z,t=S.tick;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#0d1218';cx.fillRect(0,0,cw,ch);cx.imageSmoothingEnabled=true;cx.drawImage(terr,sx(0),sy(0),W*z,H*z);
  const x0=Math.max(0,Math.floor(cam.x-cw/2/z)),x1=Math.min(W-1,Math.ceil(cam.x+cw/2/z)),y0=Math.max(0,Math.floor(cam.y-ch/2/z)),y1=Math.min(H-1,Math.ceil(cam.y+ch/2/z));
@@ -254,7 +255,7 @@ addEventListener('resize',rs);document.addEventListener('visibilitychange',()=>d
 if(!load())newWorld(1337);else catchup();buildTerrain();rs();
  {const a=S.npcs.find(n=>n.alive);if(a){cam.x=a.x;cam.y=a.y;cam.z=14}}build();ui();
 let last=performance.now(),acc=0,lu=0,ls=0;
-function frame(now){const dt=Math.min(.25,(now-last)/1000);last=now;acc+=dt*SP[spd];const t0=performance.now();let k=0;while(acc>=1){tick();acc--;if(++k%8==0&&performance.now()-t0>12)break}if(acc>SP[spd]*.2)acc=0;
+function frame(now){const dt=Math.min(.25,(now-last)/1000);last=now;if(document.hidden){requestAnimationFrame(frame);return}acc+=dt*SP[spd];const t0=performance.now();let k=0;while(acc>=1){tick();acc--;if(++k%8==0&&performance.now()-t0>12)break}if(acc>SP[spd]*.2)acc=0;
  if(follow&&sel&&npc(sel).alive){const n=npc(sel);cam.x+=(n.x-cam.x)*.15;cam.y+=(n.y-cam.y)*.15}else if(pov&&(!sel||!npc(sel).alive)){pov=false;follow=false}
  draw();if(now-lu>500){lu=now;ui()}if(now-ls>5000){ls=now;save()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
