@@ -38,4 +38,4 @@ DataFactor's current terms state that submitting material represents that the su
 
 ## Status
 
-Repository preparation is staged in a draft pull request. No repository has been submitted to DataFactor, no rights have been granted, and no Cloudflare deployment has been configured.
+The readiness changes have been merged into the repository's `main` branch. Browser interaction, mobile device and long-duration simulation testing remain outstanding. No repository has been submitted to DataFactor, no licensing agreement has been signed, and no Cloudflare deployment has been configured.
